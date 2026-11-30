@@ -1,6 +1,7 @@
 ---
 import { getCollection } from 'astro:content';
 import Base from '../layouts/Base.astro';
+import site from '../data/site.json';
 import PhotoWall from '../components/PhotoWall.astro';
 import data from '../data/photography.json';
 import { seriesPhotos, seriesCover } from '../lib/series';
@@ -10,7 +11,7 @@ const wall = entries.filter((s) => s.data.wall);
 const series = entries.filter((s) => !s.data.wall);
 const photos = wall.flatMap(seriesPhotos);
 ---
-<Base title="Photography" current="photography">
+<Base title="Photography" description={site.descriptions.photography} current="photography">
   <header class="ph-head">
     <p class="eyebrow">( photography )</p>
     <p class="ph-intro">{data.intro}</p>
@@ -49,14 +50,6 @@ const photos = wall.flatMap(seriesPhotos);
   .ph-head { padding: 56px var(--gutter) 24px; display: grid; gap: 12px; }
   .ph-intro { font: 400 clamp(20px, 2vw, 28px)/1.35 var(--display); letter-spacing: -0.015em; max-width: 30ch; }
 
-  .tabs { display: flex; gap: 28px; padding: 0 var(--gutter) 24px; }
-  .tabs button {
-    font: 400 clamp(17px, 1.4vw, 20px)/1.2 var(--display); background: none; border: 0; padding: 0 0 6px; color: var(--grey);
-    border-bottom: 1px solid transparent; cursor: pointer; transition: color .2s, border-color .2s;
-  }
-  .tabs button:hover { color: var(--ink); }
-  .tabs button[aria-selected='true'] { color: var(--ink); border-bottom-color: var(--ink); }
-  [data-panel][hidden] { display: none; }
 
   .series { display: grid; grid-template-columns: 1fr; gap: 28px 12px; padding: 0 var(--gutter); }
   @media (min-width: 700px) { .series { grid-template-columns: repeat(3, 1fr); } }

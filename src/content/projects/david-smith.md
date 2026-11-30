@@ -3,7 +3,7 @@
 #  PROJECT 1 · Sky Builders (David Smith exhibition)
 # ─────────────────────────────────────────────────────────────
 title: "Sky Builders"
-client: "[Concept project / Course project, USC]"
+client: "Concept project, SAIC"
 industry: "Museum / Exhibition Design / Education"
 year: "2025"
 role: "Art Director & Visual Designer"

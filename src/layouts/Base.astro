@@ -86,7 +86,7 @@ const year = new Date().getFullYear();
     <main id="main" class="main">
       <slot />
       <footer class="foot">
-        <p class="foot-line"><Glyph name="burst" color="pink" size="1em" /> say hi — <a href={`mailto:${site.email}`}>{site.email}</a></p>
+        <p class="foot-line"><Glyph name="burst" color="pink" size="1em" /> <a href="/about/#contact">say hi</a> — <a href={`mailto:${site.email}`}>{site.email}</a></p>
         <ul class="foot-links" role="list">
           <li><a href={site.linkedin} rel="me">linkedin</a></li>
         </ul>

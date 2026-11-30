@@ -1,5 +1,6 @@
 ---
 title: "The Memory of Future"
+seoDescription: "[TODO: 1–2 sentences about this series for Google and link previews]"
 theme: "Black and white photography · 2023"
 intro: "Time itself does not exist; it is how we perceive change. The Memory of Future follows three generations of the He family, from children growing to elders reflecting, each living a different relationship with time. We don't leave memories behind. We carry them forward."
 featured: true

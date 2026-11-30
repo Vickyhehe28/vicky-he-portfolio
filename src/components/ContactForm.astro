@@ -1,0 +1,106 @@
+---
+/**
+ * Contact form, sent through Web3Forms (https://web3forms.com) because the site is static on Vercel.
+ * Setup: get a free access key at web3forms.com, then paste it into "web3formsKey" in src/data/site.json.
+ * The key is meant to be public, so it's fine in the page. Until it's set, the form explains that and
+ * offers the email address instead.
+ * Spam protection: a hidden "botcheck" field that people never see (bots fill it in, and Web3Forms drops
+ * those), and the form only sends through JavaScript, which most spam bots don't run.
+ */
+import site from '../data/site.json';
+import Glyph from './Glyph.astro';
+const key: string = (site as { web3formsKey?: string }).web3formsKey ?? '';
+---
+<form class="cf" data-contact data-key={key} aria-label="Contact form" novalidate>
+    <input type="hidden" name="subject" value="New message from vickyhe.com" />
+    <input type="hidden" name="from_name" value="Portfolio contact form" />
+    <!-- Honeypot: hidden from people and screen readers; bots that fill it in are rejected -->
+    <input type="checkbox" name="botcheck" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true" />
+
+    <div class="row">
+      <div class="field">
+        <label for="cf-name">( name )</label>
+        <input id="cf-name" name="name" type="text" autocomplete="name" required />
+      </div>
+      <div class="field">
+        <label for="cf-email">( email )</label>
+        <input id="cf-email" name="email" type="email" autocomplete="email" required />
+      </div>
+    </div>
+    <div class="field">
+      <label for="cf-message">( message )</label>
+      <textarea id="cf-message" name="message" rows="4" required></textarea>
+    </div>
+
+    <div class="actions">
+      <button type="submit" class="send">send it <Glyph name="burst" color="pink" size="0.85em" /></button>
+      <p class="status" role="status" aria-live="polite" data-status></p>
+    </div>
+</form>
+
+<style>
+  .cf { display: grid; gap: 28px; align-content: start; }
+  .row { display: grid; gap: 28px; }
+  @media (min-width: 700px) { .row { grid-template-columns: 1fr 1fr; } }
+  .field { display: grid; gap: 6px; }
+  label { font: 500 12px/1.3 var(--body); letter-spacing: .06em; text-transform: uppercase; color: var(--ink); }
+  /* Fields are just a dashed line to write on */
+  input:not([type='hidden']):not(.hp), textarea {
+    font: 400 clamp(16px, 1.25vw, 18px)/1.4 var(--display); color: var(--ink); background: transparent;
+    border: 0; border-bottom: 1px dashed var(--ink); border-radius: 0; padding: 10px 0; width: 100%;
+  }
+  textarea { resize: vertical; min-height: 96px; }
+  input:focus-visible, textarea:focus-visible { outline: none; border-bottom-style: solid; }
+  [aria-invalid='true'] { border-bottom-color: var(--tomato-text) !important; }
+  .hp { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
+  .actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; }
+  .send {
+    display: inline-flex; align-items: center; gap: 10px; font: 500 15px/1 var(--body); color: #fff; background: var(--ink);
+    border: 0; border-radius: 999px; padding: 15px 24px; cursor: pointer; transition: transform .2s var(--ease);
+  }
+  .send:hover { transform: translateY(-1px); }
+  .send:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
+  .send:disabled { opacity: .5; cursor: progress; }
+  .status { font-size: 15px; color: var(--grey); }
+  .status.ok { color: var(--green-text); }
+  .status.err { color: var(--tomato-text); }
+</style>
+
+<script>
+  document.querySelectorAll<HTMLFormElement>('[data-contact]').forEach((form) => {
+    const status = form.querySelector<HTMLElement>('[data-status]')!;
+    const button = form.querySelector<HTMLButtonElement>('.send')!;
+    const say = (msg: string, kind: '' | 'ok' | 'err' = '') => { status.textContent = msg; status.className = `status ${kind}`; };
+
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      // Check the fields and point at the first one that needs fixing
+      const fields = [...form.querySelectorAll<HTMLInputElement | HTMLTextAreaElement>('input[required], textarea[required]')];
+      fields.forEach((f) => f.setAttribute('aria-invalid', String(!f.checkValidity())));
+      const bad = fields.find((f) => !f.checkValidity());
+      if (bad) { say(bad.type === 'email' && bad.value ? 'That email address doesn’t look right.' : 'Please fill in every field.', 'err'); bad.focus(); return; }
+
+      const key = form.dataset.key;
+      if (!key) { say('The form isn’t set up yet. Please email me instead.', 'err'); return; }
+
+      button.disabled = true;
+      say('Sending…');
+      try {
+        const data = Object.fromEntries(new FormData(form));
+        const res = await fetch('https://api.web3forms.com/submit', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+          body: JSON.stringify({ ...data, access_key: key }),
+        });
+        if (!res.ok) throw new Error(String(res.status));
+        form.reset();
+        fields.forEach((f) => f.removeAttribute('aria-invalid'));
+        say('Thank you! Your message is on its way. I’ll get back to you soon.', 'ok');
+      } catch {
+        say('Something went wrong. Please try again, or email me directly.', 'err');
+      } finally {
+        button.disabled = false;
+      }
+    });
+  });
+</script>

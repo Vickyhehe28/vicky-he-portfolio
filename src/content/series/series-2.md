@@ -1,5 +1,6 @@
 ---
 title: "A Blink"
+seoDescription: "[TODO: 1–2 sentences about this series for Google and link previews]"
 theme: "Film photography"
 intro: "Time flies like a blink."
 featured: true

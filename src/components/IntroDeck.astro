@@ -11,7 +11,8 @@ import Glyph from './Glyph.astro';
 import RichLine from './RichLine.astro';
 import site from '../data/site.json';
 
-const images: string[] = site.introImages ?? [];
+// Each image: { src, alt } — alt describes the photo for screen readers
+const images: { src: string; alt: string }[] = site.introImages ?? [];
 // "connect" hover: where each nav glyph settles around the headline (% of the headline box)
 // and how far it drifts in from (px)
 const constellation = [
@@ -38,10 +39,10 @@ const constellation = [
       <p class="role">{site.name} <Glyph name="dot" color="cobalt" size="8px" /> {site.role}</p>
     </div>
 
-    <div class="deck" data-deck aria-hidden="true">
-      {images.map((src, i) => (
+    <div class="deck" data-deck role="group" aria-label="A few of my images">
+      {images.map(({ src, alt }, i) => (
         <figure class="card" data-card style={`--d:${i}`}>
-          <img src={src} alt="" width="1200" height="750" loading={i < 5 ? 'eager' : 'lazy'} decoding="async" />
+          <img src={src} alt={alt} width="1200" height="750" loading={i < 5 ? 'eager' : 'lazy'} decoding="async" />
         </figure>
       ))}
     </div>

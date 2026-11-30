@@ -24,15 +24,36 @@
   "intro": "I create visual experiences people [connect] with.",
   "introGlyph": null,
   "introImages": [
-    "/intro/intro-01.jpg",
-    "/intro/intro-02.jpg",
-    "/intro/intro-03.jpg",
-    "/intro/intro-04.jpg",
-    "/intro/intro-05.jpg",
-    "/intro/intro-06.jpg",
-    "/intro/intro-07.jpg"
+    {
+      "src": "/intro/intro-01.jpg",
+      "alt": "A child pulling a bright floral shirt up over their face against a plain white wall"
+    },
+    {
+      "src": "/intro/intro-02.jpg",
+      "alt": "Tall grass bent by the wind in soft blue-grey light"
+    },
+    {
+      "src": "/intro/intro-03.jpg",
+      "alt": "Three boys in matching orange swim shorts standing at the edge of the sea at dusk"
+    },
+    {
+      "src": "/intro/intro-04.jpg",
+      "alt": "A person in a white hoodie smelling dried flowers hanging from the ceiling"
+    },
+    {
+      "src": "/intro/intro-05.jpg",
+      "alt": "A model with a black and green sculptural collar and yellow tubes, looking over the top of it"
+    },
+    {
+      "src": "/intro/intro-06.jpg",
+      "alt": "Three Sky Builder exhibition posters on stands outside a museum"
+    },
+    {
+      "src": "/intro/intro-07.jpg",
+      "alt": "A blurred figure in a sheer white dress and black rain boots mid-step on the grass"
+    }
   ],
-  "description": "[One or two sentences for Google and link previews: who you are and what you do.]",
+  "description": "[TODO: homepage description, 1–2 sentences for Google and link previews: who you are and what you do]",
   "email": "yongqihe@usc.edu",
   "instagram": "https://instagram.com/[handle]",
   "linkedin": "https://www.linkedin.com/in/vickyhee",
@@ -62,9 +83,16 @@
     {
       "label": "playground",
       "href": "/playground/",
-      "hint": "just for fun",
+      "hint": "play + journal",
       "color": "pink",
       "glyph": "burst"
     }
-  ]
+  ],
+  "web3formsKey": "",
+  "descriptions": {
+    "about": "[TODO: About page description, 1–2 sentences]",
+    "photography": "[TODO: Photography page description, 1–2 sentences]",
+    "playground": "[TODO: Playground page description, 1–2 sentences]",
+    "series": "[TODO: description for this photo series, 1–2 sentences — set seoDescription in its file in src/content/series/]"
+  }
 }

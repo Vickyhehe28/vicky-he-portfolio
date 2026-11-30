@@ -1,6 +1,7 @@
 ---
 import { getCollection, type CollectionEntry } from 'astro:content';
 import Base from '../../layouts/Base.astro';
+import site from '../../data/site.json';
 import PhotoWall from '../../components/PhotoWall.astro';
 import BlinkIntro from '../../components/BlinkIntro.astro';
 import { seriesPhotos } from '../../lib/series';
@@ -19,7 +20,7 @@ const paragraphs = (s.data.intro ?? '').split(/\n\s*\n/).filter(Boolean);
 const showcase = (s.data.showcase ?? []).map((p) => ({ ...p, span: 'half' as const, title: '', caption: '', series: s.id, seriesTitle: s.data.title }));
 const coverHero = hero && s.data.heroStyle === 'cover';
 ---
-<Base title={s.data.title} current="photography">
+<Base title={s.data.title} description={s.data.seoDescription ?? site.descriptions.series} current="photography">
   {s.data.opening === 'blink' && <BlinkIntro />}
   {plainHero ? (
     <>

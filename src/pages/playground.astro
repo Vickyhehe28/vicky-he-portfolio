@@ -3,20 +3,32 @@
  * Playground: side projects and things made for fun, in one masonry wall.
  * Edit src/data/playground.json to add pieces (images, GIFs or .mp4 videos in public/playground/).
  * A plain gallery: no captions. Clicking a piece opens it bigger.
+ * Two tabs: experiments (the wall) and journal (posts from src/content/journal).
+ * /playground/?tab=journal or /playground/#journal opens straight on the journal.
  */
 import Base from '../layouts/Base.astro';
+import site from '../data/site.json';
 import data from '../data/playground.json';
+import { getPosts, tagColor, monthYear, coverSrc } from '../lib/journal';
 
 interface Item { src?: string; alt?: string; ratio?: string; frame?: boolean }
 const items: Item[] = data.items;
 const isVideo = (s?: string) => !!s && /\.(mp4|webm|mov)$/i.test(s);
+const posts = await getPosts();
+const pieces = items.filter((it) => it.src).length;
 ---
-<Base title="Playground" current="playground">
+<Base title="Playground" description={site.descriptions.playground} current="playground">
   <header class="pg-head">
     <p class="eyebrow">( playground )</p>
     <p class="pg-intro">{data.intro}</p>
   </header>
 
+  <div class="tabs" role="tablist" aria-label="Playground view">
+    <button type="button" role="tab" id="tab-experiments" aria-controls="panel-experiments" aria-selected="true" data-tab="experiments">( experiments )<span class="n">{pieces}</span></button>
+    <button type="button" role="tab" id="tab-journal" aria-controls="panel-journal" aria-selected="false" tabindex="-1" data-tab="journal">( journal )<span class="n">{posts.length}</span></button>
+  </div>
+
+  <section id="panel-experiments" role="tabpanel" aria-labelledby="tab-experiments" data-panel="experiments">
   <ul class="pg-wall" role="list" data-pg>
     {items.map((it, i) => (
       <li class="pg-item">
@@ -32,6 +44,24 @@ const isVideo = (s?: string) => !!s && /\.(mp4|webm|mov)$/i.test(s);
       </li>
     ))}
   </ul>
+  </section>
+
+  <section id="panel-journal" role="tabpanel" aria-labelledby="tab-journal" data-panel="journal" hidden>
+    <ul class="jl" role="list">
+      {posts.map((p) => (
+        <li>
+          <a class="jr" href={`/playground/journal/${p.id}/`}>
+            <span class="jr-text">
+              <span class="jr-meta"><span class="jr-date">( {monthYear(p.data.date)} )</span><span class="jr-tag" style={`color: var(--${tagColor[p.data.tag]}-text)`}>{p.data.tag}</span></span>
+              <span class="jr-title">{p.data.title}</span>
+              <span class="jr-sum">{p.data.summary}</span>
+            </span>
+            {coverSrc(p) && <img class="jr-thumb" src={coverSrc(p)} alt="" loading="lazy" decoding="async" />}
+          </a>
+        </li>
+      ))}
+    </ul>
+  </section>
 
   <dialog class="pg-viewer" data-viewer aria-label="Playground viewer (press Escape or click outside to close)">
     <div class="pg-v" data-vbox></div>
@@ -56,12 +86,52 @@ const isVideo = (s?: string) => !!s && /\.(mp4|webm|mov)$/i.test(s);
   .pg-open:not(:disabled):hover img, .pg-open:not(:disabled):hover video { transform: scale(1.03); }
   .pg-ph { display: grid; place-items: center; width: 100%; background: #efefef; color: var(--grey); font-size: 13px; }
 
+  /* Journal list: one row per post, dashed line under each */
+  .jl { margin: 0 var(--gutter); padding: 0; border-top: 1px dashed var(--ink); }
+  .jl li { border-bottom: 1px dashed var(--ink); }
+  .jr { display: grid; grid-template-columns: 1fr auto; gap: 24px; align-items: center; padding: 22px 0; color: inherit; text-decoration: none; }
+  .jr-text { display: grid; gap: 6px; }
+  .jr-meta { display: flex; flex-wrap: wrap; gap: 4px 14px; }
+  .jr-date, .jr-tag { font: 500 12px/1.3 var(--body); letter-spacing: .06em; text-transform: uppercase; }
+  .jr-date { color: var(--grey); }
+  .jr-title { font: 500 22px/1.25 var(--display); letter-spacing: -0.01em; }
+  .jr-sum { color: var(--grey); font-size: 15px; line-height: 1.45; max-width: 60ch; }
+  .jr-thumb { width: clamp(88px, 12vw, 160px); aspect-ratio: 4 / 3; object-fit: cover; border-radius: var(--radius); background: var(--soft); }
+  .jr:hover .jr-title, .jr:focus-visible .jr-title { text-decoration: underline; text-underline-offset: 4px; }
+
   .pg-viewer { width: 100%; height: 100%; max-width: none; max-height: none; margin: 0; padding: 0; border: 0; background: rgba(12,12,12,.94); cursor: zoom-out; }
   .pg-viewer[open] { display: grid; place-items: center; }
   .pg-v :global(img), .pg-v :global(video) { display: block; max-width: calc(100vw - 48px); max-height: calc(100svh - 48px); border-radius: 10px; cursor: default; }
 </style>
 
 <script>
+  // Tabs: click, or arrow keys between them; ?tab=journal / #journal opens the journal
+  const tabs = [...document.querySelectorAll<HTMLButtonElement>('[data-tab]')];
+  const panels = [...document.querySelectorAll<HTMLElement>('[data-panel]')];
+  const select = (name: string, focus = false) => {
+    tabs.forEach((t) => {
+      const on = t.dataset.tab === name;
+      t.setAttribute('aria-selected', String(on));
+      t.tabIndex = on ? 0 : -1;
+      if (on && focus) t.focus();
+    });
+    panels.forEach((p) => { p.hidden = p.dataset.panel !== name; });
+  };
+  tabs.forEach((t, i) => {
+    t.addEventListener('click', () => {
+      select(t.dataset.tab!);
+      history.replaceState(null, '', t.dataset.tab === 'journal' ? '?tab=journal' : location.pathname);
+    });
+    t.addEventListener('keydown', (e) => {
+      const d = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0;
+      if (!d) return;
+      e.preventDefault();
+      tabs[(i + d + tabs.length) % tabs.length].click();
+      select(tabs[(i + d + tabs.length) % tabs.length].dataset.tab!, true);
+    });
+  });
+  if (new URLSearchParams(location.search).get('tab') === 'journal' || location.hash === '#journal') select('journal');
+
   const items: { src?: string; alt?: string }[] = JSON.parse(document.querySelector('[data-items]')!.textContent || '[]');
   const viewer = document.querySelector<HTMLDialogElement>('[data-viewer]')!;
   const box = viewer.querySelector<HTMLElement>('[data-vbox]')!;

@@ -1,5 +1,6 @@
 ---
 title: "Unheard"
+seoDescription: "[TODO: 1–2 sentences about this series for Google and link previews]"
 theme: "Fashion photography"
 subtitle: "Fashion photography for June Kim Design"
 intro: "June's collection explores the experience of losing one's hearing, breaking the perfect circle through fabric manipulation to express a body that no longer feels whole. I chose the shore of Lake Michigan for its vast, quiet space, where wind and water replace sound.\n\nI directed the shoot, styled hair and makeup, managed the set, and photographed the series. The final images were printed for a showcase."

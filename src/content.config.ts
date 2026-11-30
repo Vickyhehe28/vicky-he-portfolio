@@ -2,6 +2,7 @@
  * Content model for the portfolio.
  * Add a project = add one .md file in src/content/projects (copy _TEMPLATE.md).
  * Add a photo series = add one .md file in src/content/series.
+ * Add a journal post = add one .md file in src/content/journal (copy _TEMPLATE.md).
  * You never need to touch layout code to add work.
  */
 import { defineCollection } from 'astro:content';
@@ -116,6 +117,7 @@ const series = defineCollection({
       hero: z.string().optional(), // big photo at the top of the series page (book layout)
       heroStyle: z.enum(['overlay', 'cover', 'plain']).default('overlay'), // overlay = full-width photo, title on it; cover = whole cover centred, title below; plain = full-width photo, title below
       subtitle: z.string().optional(), // small grey line under the title
+      seoDescription: z.string().optional(), // 1–2 sentences for Google and link previews
       bts: z.array(z.object({ src: z.string(), alt: z.string(), video: z.boolean().default(false) })).default([]), // "behind the scenes" photos and clips at the end of the page
       film: z.object({ src: z.string(), after: z.number() }).optional(), // video shown full width after photo number `after` (sequence layout)
       credits: z.array(z.object({ role: z.string(), name: z.string() })).default([]), // shown at the bottom of the series page
@@ -139,4 +141,20 @@ const series = defineCollection({
     }).refine((s) => s.cover || s.coverSrc, { message: 'A series needs a cover or coverSrc' }),
 });
 
-export const collections = { projects, series };
+// Journal posts (shown under Playground → journal). Body is plain markdown; ## headings become numbered sections.
+const journal = defineCollection({
+  loader: glob({ pattern: ['**/*.md', '!**/_*.md'], base: './src/content/journal' }),
+  schema: ({ image }) =>
+    z.object({
+      title: z.string(),
+      date: z.coerce.date(),
+      tag: z.enum(['process', 'updates', 'photo diary']),
+      summary: z.string(), // one line, shown in the list and as the intro on the post page
+      cover: image().optional(), // an image in src/assets/journal/
+      coverSrc: z.string().optional(), // or a file in /public
+      coverAlt: z.string(),
+      draft: z.boolean().default(false), // true = hidden from the site
+    }),
+});
+
+export const collections = { projects, series, journal };
