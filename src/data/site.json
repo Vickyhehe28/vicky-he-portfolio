@@ -53,7 +53,7 @@
       "alt": "A blurred figure in a sheer white dress and black rain boots mid-step on the grass"
     }
   ],
-  "description": "[TODO: homepage description, 1–2 sentences for Google and link previews: who you are and what you do]",
+  "description": "Vicky He is a brand designer and photographer in Los Angeles, creating identities, campaigns and images built on the little things people feel.",
   "email": "yongqihe@usc.edu",
   "instagram": "https://instagram.com/[handle]",
   "linkedin": "https://www.linkedin.com/in/vickyhee",
@@ -90,9 +90,9 @@
   ],
   "web3formsKey": "df6da7ff-8c01-41df-9f28-e20f93c9fe37",
   "descriptions": {
-    "about": "[TODO: About page description, 1–2 sentences]",
-    "photography": "[TODO: Photography page description, 1–2 sentences]",
-    "playground": "[TODO: Playground page description, 1–2 sentences]",
-    "series": "[TODO: description for this photo series, 1–2 sentences — set seoDescription in its file in src/content/series/]"
+    "about": "Meet Vicky He, a visual designer, photographer and grad student at USC's Iovine and Young Academy. Skills, background, and a way to say hi.",
+    "photography": "Photography by Vicky He: black and white family stories, film diaries and fashion work, gathered into series about time, memory and quiet moments.",
+    "playground": "Vicky He's playground: small experiments in motion, type and image, plus a journal of process notes, updates and photo diaries.",
+    "series": "A photo series by Vicky He, a Los Angeles photographer and brand designer drawn to the small moments people don't always see."
   }
 }

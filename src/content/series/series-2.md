@@ -1,6 +1,6 @@
 ---
 title: "A Blink"
-seoDescription: "[TODO: 1–2 sentences about this series for Google and link previews]"
+seoDescription: "A Blink: a film photography book by Vicky He about how fast time passes, told through small, fleeting everyday moments."
 theme: "Film photography"
 intro: "Time flies like a blink."
 featured: true
