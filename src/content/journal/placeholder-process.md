@@ -5,6 +5,7 @@ tag: process
 summary: "[ONE-LINE SUMMARY, ALSO USED AS THE INTRO ON THE POST PAGE]"
 coverSrc: /journal/placeholder.svg
 coverAlt: "[DESCRIBE THE COVER IMAGE]"
+draft: true # hidden until written
 ---
 
 [OPENING PARAGRAPH]

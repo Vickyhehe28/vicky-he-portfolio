@@ -37,10 +37,10 @@ const d = post.data;
       <Content />
     </div>
 
-    <nav class="p-nav" aria-label="More posts">
+    {(older || newer) && <nav class="p-nav" aria-label="More posts">
       {older ? <a href={`/playground/journal/${older.id}/`}><span class="p-nav-l">← older</span>{older.data.title}</a> : <span></span>}
       {newer ? <a class="next" href={`/playground/journal/${newer.id}/`}><span class="p-nav-l">newer →</span>{newer.data.title}</a> : <span></span>}
-    </nav>
+    </nav>}
   </article>
 </Base>
 
