@@ -21,7 +21,10 @@ export const monthYear = (d: Date) =>
 
 /** Rough reading time from the markdown body (about 200 words a minute). */
 export const readTime = (post: Post) => {
-  const words = (post.body ?? '').replace(/!\[[^\]]*\]\([^)]*\)/g, '').split(/\s+/).filter(Boolean).length;
+  const words = (post.body ?? '')
+    .replace(/^(import|export) .*$/gm, '') // MDX imports
+    .replace(/<[^>]+>/g, '') // components like <Image />
+    .replace(/!\[[^\]]*\]\([^)]*\)/g, '').split(/\s+/).filter(Boolean).length;
   return `${Math.max(1, Math.round(words / 200))} min read`;
 };
 

@@ -143,10 +143,11 @@ const series = defineCollection({
 
 // Journal posts (shown under Playground → journal). Body is plain markdown; ## headings become numbered sections.
 const journal = defineCollection({
-  loader: glob({ pattern: ['**/*.md', '!**/_*.md'], base: './src/content/journal' }),
+  loader: glob({ pattern: ['**/*.{md,mdx}', '!**/_*.{md,mdx}'], base: './src/content/journal' }),
   schema: ({ image }) =>
     z.object({
       title: z.string(),
+      subtitle: z.string().optional(), // shown under the title on the post page
       date: z.coerce.date(),
       tag: z.enum(['process', 'updates', 'photo diary']),
       summary: z.string(), // one line, shown in the list and as the intro on the post page

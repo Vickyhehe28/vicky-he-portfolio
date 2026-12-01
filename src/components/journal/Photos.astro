@@ -1,0 +1,17 @@
+---
+/**
+ * Photos for journal posts (.mdx), kept small. Put one or more <Image> inside:
+ *   <Photos cols={3}> <Image … /> <Image … /> <Image … /> </Photos>
+ * One photo spans the text width at its own shape; several are cropped to the same 4:5 shape so the row lines up.
+ */
+interface Props { cols?: number }
+const { cols = 1 } = Astro.props;
+---
+<div class:list={['photos', { single: cols === 1 }]} style={`--cols: ${cols}`}><slot /></div>
+
+<style>
+  .photos { display: grid; gap: 10px; grid-template-columns: repeat(var(--cols), minmax(0, 1fr)); max-width: calc(var(--cols) * 12.5rem); }
+  .photos :global(img) { aspect-ratio: 4 / 5; object-fit: cover; }
+  .single { max-width: none; } /* one photo spans the full text width */
+  .single :global(img) { aspect-ratio: auto; }
+</style>
