@@ -2,6 +2,7 @@
 import Base from '../layouts/Base.astro';
 import Glyph from '../components/Glyph.astro';
 import PolaroidPortrait from '../components/PolaroidPortrait.astro';
+import NoticedStrip from '../components/NoticedStrip.astro';
 import ContactForm from '../components/ContactForm.astro';
 import site from '../data/site.json';
 
@@ -44,7 +45,10 @@ const lately = [
       </div>
     </section>
 
-    <!-- 3 · Contact -->
+    <!-- 3 · Little things I noticed -->
+    <div class="row row--photos"><NoticedStrip /></div>
+
+    <!-- 4 · Contact -->
     <section class="row row--contact" id="contact" aria-labelledby="contact-h">
       <div class="c-left">
         <h2 id="contact-h" class="eyebrow">( contact )</h2>
@@ -74,6 +78,7 @@ const lately = [
 
   /* Rows split by dashed lines, like the sidebar */
   .row { display: grid; gap: 40px; padding: 36px 0 44px; border-top: 1px dashed var(--ink); }
+  .row--photos { grid-template-columns: minmax(0, 1fr); } /* lets the strip scroll sideways on phones */
   .row .eyebrow { margin-bottom: 18px; }
 
   .skills { padding: 0; max-width: 560px; display: grid; grid-template-columns: 1fr 1fr; gap: 12px 24px; font-size: clamp(16px, 1.25vw, 18px); line-height: 1.35; }
@@ -93,6 +98,7 @@ const lately = [
     .top { grid-template-columns: minmax(0, 1fr) clamp(240px, 26vw, 300px); gap: 40px; align-items: start; }
     .portrait { width: 100%; justify-self: end; }
     .row { grid-template-columns: 1fr 1fr; gap: 48px; }
+    .row--photos { grid-template-columns: minmax(0, 1fr); }
     /* "( contact )" sits on its own line, so "say hi" and "( name )" share the next one */
     .row--contact { grid-template-columns: 1fr 1.25fr; row-gap: 0; align-items: first baseline; }
     .c-left { display: contents; }
