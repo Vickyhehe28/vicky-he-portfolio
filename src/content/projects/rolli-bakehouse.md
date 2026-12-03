@@ -20,8 +20,8 @@ cover: ../../assets/projects/rolli/business-cards.jpg
 coverAlt: "Rolli Bakehouse business cards with the flower logo, laid on whipped cream"
 
 # Case study
-hero: ../../assets/projects/rolli/business-cards.jpg
-heroAlt: "Rolli Bakehouse business cards with the flower logo, laid on whipped cream"
+hero: ../../assets/projects/rolli/fabric-letters.jpg
+heroAlt: "Handmade fabric letters spelling Rolli Bakehouse, laid on a white cloth on the pavement"
 
 overview: "Rolli Bakehouse is a home based bakery built from the ground up. The project focused on creating a warm, artisan-inspired brand identity that reflects its homemade roots and community spirit."
 challenge: "As a zero-to-one business, there was no existing brand direction to build from. The identity also needed to translate seamlessly into in-person event promotions while maintaining consistency across all touchpoints."

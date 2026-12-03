@@ -90,6 +90,7 @@ const year = new Date().getFullYear();
         <ul class="foot-links" role="list">
           <li><a href={site.linkedin} rel="me">linkedin</a></li>
         </ul>
+        <p class="foot-credits">Words, photos and design by Vicky He. Built with Claude Code.</p>
       </footer>
     </main>
   </div>
@@ -190,6 +191,8 @@ const year = new Date().getFullYear();
     display: flex; flex-wrap: wrap; justify-content: space-between; gap: 16px; font-size: 15px;
   }
   .foot-line { display: inline-flex; align-items: center; gap: 8px; }
+  .small { font-size: 12px; color: var(--grey); text-transform: uppercase; letter-spacing: .03em; }
+  .foot-credits { flex-basis: 100%; font-size: 11px; line-height: 1.4; color: #767676; }
   .foot-links { display: flex; gap: 20px; }
   .foot a { text-underline-offset: 3px; }
   .foot a:hover { color: var(--pink-text); }
@@ -212,6 +215,5 @@ const year = new Date().getFullYear();
     @media (prefers-reduced-motion: reduce) { .r { transition: none; } }
     .side-nav { margin-top: auto; }
     .side-foot { display: flex; justify-content: space-between; align-items: center; margin-top: 28px; }
-    .small { font-size: 12px; color: var(--grey); text-transform: uppercase; letter-spacing: .03em; }
   }
 </style>
