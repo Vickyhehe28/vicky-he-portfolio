@@ -1,11 +1,18 @@
 ---
 import Base from '../layouts/Base.astro';
+import Glyph from '../components/Glyph.astro';
 import PolaroidPortrait from '../components/PolaroidPortrait.astro';
 import ContactForm from '../components/ContactForm.astro';
 import site from '../data/site.json';
 
 const skills = ['Art Direction', 'Brand Identity', 'UI/UX Design', 'Photography', 'Motion Graphics', 'Visual Storytelling'];
 const tools = 'Figma, Adobe CC (Ps, Ai, Id, Ae, Pr), Claude, Midjourney';
+// Same glyphs and colours as the nav, in nav order
+const lately = [
+  { glyph: 'flower', color: 'green', text: 'baking — testing new salt bread flavors' },
+  { glyph: 'star', color: 'tomato', text: 'raising — Wally, a very good dog' },
+  { glyph: 'dot', color: 'cobalt', text: 'noticing — time passing faster as I grow up' },
+] as const;
 ---
 <Base title="About" description={site.descriptions.about} current="about">
   <article class="about">
@@ -13,34 +20,42 @@ const tools = 'Figma, Adobe CC (Ps, Ai, Id, Ae, Pr), Claude, Midjourney';
     <section class="top">
       <div class="intro">
         <p class="eyebrow">( about )</p>
-        <h1 class="lead">Hi, I'm Vicky. I notice the little things people don't always see, but always feel.</h1>
+        <h1 class="lead">Hi, I'm Vicky. For me, connection starts with the little things.</h1>
         <p class="body">
-          As a visual designer and photographer, I design around them, letting each one help the bigger vision shine.
+          As a visual designer and photographer, I design moments that bring people together in real life.
           Currently a grad student at USC's Iovine and Young Academy, exploring how design, business, and technology meet.
         </p>
       </div>
       <div class="portrait"><PolaroidPortrait /></div>
     </section>
 
-    <!-- 2 · Skills + tools -->
-    <section class="row row--one">
+    <!-- 2 · Skills + tools · Lately -->
+    <section class="row">
       <div>
         <h2 id="skills-h" class="eyebrow">( skills )</h2>
         <ul class="skills" role="list">{skills.map((s) => <li>{s}</li>)}</ul>
         <p class="tools"><span class="tools-l">Tools :</span> {tools}</p>
       </div>
+      <div>
+        <h2 id="lately-h" class="eyebrow">( lately )</h2>
+        <ul class="lately" role="list">
+          {lately.map((l) => <li><Glyph name={l.glyph} color={l.color} size="0.9em" class="lg" /><span>{l.text}</span></li>)}
+        </ul>
+      </div>
     </section>
 
     <!-- 3 · Contact -->
     <section class="row row--contact" id="contact" aria-labelledby="contact-h">
-      <div>
+      <div class="c-left">
         <h2 id="contact-h" class="eyebrow">( contact )</h2>
-        <p class="hi">say hi</p>
-        <ul class="reach" role="list">
-          <li><a href={`mailto:${site.email}`}>{site.email}</a></li>
-          <li><a href={site.linkedin} rel="me">LinkedIn</a></li>
-          <li>Based in Los Angeles</li>
-        </ul>
+        <div>
+          <p class="hi">say hi</p>
+          <ul class="reach" role="list">
+            <li><a href={`mailto:${site.email}`}>{site.email}</a></li>
+            <li><a href={site.linkedin} rel="me">LinkedIn</a></li>
+            <li>Based in Los Angeles</li>
+          </ul>
+        </div>
       </div>
       <ContactForm />
     </section>
@@ -61,10 +76,13 @@ const tools = 'Figma, Adobe CC (Ps, Ai, Id, Ae, Pr), Claude, Midjourney';
   .row { display: grid; gap: 40px; padding: 36px 0 44px; border-top: 1px dashed var(--ink); }
   .row .eyebrow { margin-bottom: 18px; }
 
-  .skills { padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 12px 24px; font-size: clamp(16px, 1.25vw, 18px); line-height: 1.35; }
+  .skills { padding: 0; max-width: 560px; display: grid; grid-template-columns: 1fr 1fr; gap: 12px 24px; font-size: clamp(16px, 1.25vw, 18px); line-height: 1.35; }
   .tools { margin-top: 24px; font-size: 15px; color: #555; }
   .tools-l { font: 500 12px/1.3 var(--body); letter-spacing: .06em; text-transform: uppercase; color: var(--ink); }
 
+  .lately { padding: 0; display: grid; gap: 12px; font-size: clamp(16px, 1.25vw, 18px); line-height: 1.35; }
+  .lately li { display: grid; grid-template-columns: auto 1fr; gap: 10px; align-items: baseline; }
+  .lately :global(.lg) { transform: translateY(1px); }
 
   .hi { font: 400 clamp(26px, 2.4vw, 32px)/1.1 var(--display); letter-spacing: -0.02em; margin-bottom: 18px; }
   .reach { padding: 0; display: grid; gap: 12px; font-size: clamp(16px, 1.25vw, 18px); }
@@ -75,7 +93,9 @@ const tools = 'Figma, Adobe CC (Ps, Ai, Id, Ae, Pr), Claude, Midjourney';
     .top { grid-template-columns: minmax(0, 1fr) clamp(240px, 26vw, 300px); gap: 40px; align-items: start; }
     .portrait { width: 100%; justify-self: end; }
     .row { grid-template-columns: 1fr 1fr; gap: 48px; }
-    .row--one { grid-template-columns: 1fr; }
-    .row--contact { grid-template-columns: 1fr 1.25fr; }
+    /* "( contact )" sits on its own line, so "say hi" and "( name )" share the next one */
+    .row--contact { grid-template-columns: 1fr 1.25fr; row-gap: 0; align-items: first baseline; }
+    .c-left { display: contents; }
+    .row--contact .eyebrow { grid-column: 1 / -1; }
   }
 </style>
