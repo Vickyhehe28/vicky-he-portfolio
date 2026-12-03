@@ -17,7 +17,7 @@ const lone = layout === 'book' && (photos.length - 2) % 3 === 1;
   <div class:list={['grid', { book: layout === 'book', seq: layout === 'sequence' }]} data-grid>
     {photos.map((p, i) => (
       <div class:list={['tile', { lead: layout === 'book' && i < 2, end: lone && i === photos.length - 1, full: layout === 'sequence' && p.span !== 'half' }]} data-ratio={p.w && p.h ? p.h / p.w : 1.25}>
-        <button type="button" class="open" data-open={i} aria-label={`View photo ${i + 1}`}>
+        <button type="button" class="open" data-open={i} aria-label={p.alt && !p.alt.startsWith('[') ? `View photo: ${p.alt}` : `View photo ${i + 1}`}>
           <img src={p.src} alt={p.alt} width={p.w} height={p.h} loading={i < 12 ? 'eager' : 'lazy'} decoding="async" />
         </button>
       </div>

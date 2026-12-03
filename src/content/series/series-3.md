@@ -40,24 +40,24 @@ bts:
 film: { src: "/photography/unheard/unheard-film.mp4", after: 6 }
 # Shown in this order. span: half = one image across the page, half = two side by side (keep halves in pairs)
 photos:
-  - { src: "/photography/unheard/unheard-01.jpg", w: 1333, h: 2000, span: half, alt: "[Describe the photograph]" }
-  - { src: "/photography/unheard/unheard-02.jpg", w: 1333, h: 2000, span: half, alt: "[Describe the photograph]" }
-  - { src: "/photography/unheard/unheard-03.jpg", w: 1333, h: 2000, span: half, alt: "[Describe the photograph]" }
-  - { src: "/photography/unheard/unheard-04.jpg", w: 1333, h: 2000, span: half, alt: "[Describe the photograph]" }
-  - { src: "/photography/unheard/unheard-05.jpg", w: 1333, h: 2000, span: half, alt: "[Describe the photograph]" }
-  - { src: "/photography/unheard/unheard-06.jpg", w: 1333, h: 2000, span: half, alt: "[Describe the photograph]" }
-  - { src: "/photography/unheard/unheard-07.jpg", w: 1379, h: 2000, span: half, alt: "[Describe the photograph]" }
-  - { src: "/photography/unheard/unheard-08.jpg", w: 1333, h: 2000, span: half, alt: "[Describe the photograph]" }
-  - { src: "/photography/unheard/unheard-09.jpg", w: 1333, h: 2000, span: half, alt: "[Describe the photograph]" }
-  - { src: "/photography/unheard/unheard-11.jpg", w: 1333, h: 2000, span: half, alt: "[Describe the photograph]" }
-  - { src: "/photography/unheard/unheard-12.jpg", w: 1379, h: 2000, span: half, alt: "[Describe the photograph]" }
-  - { src: "/photography/unheard/unheard-13.jpg", w: 1333, h: 2000, span: half, alt: "[Describe the photograph]" }
-  - { src: "/photography/unheard/unheard-14.jpg", w: 1333, h: 2000, span: half, alt: "[Describe the photograph]" }
-  - { src: "/photography/unheard/unheard-15.jpg", w: 1333, h: 2000, span: half, alt: "[Describe the photograph]" }
-  - { src: "/photography/unheard/unheard-16.jpg", w: 1333, h: 2000, span: half, alt: "[Describe the photograph]" }
-  - { src: "/photography/unheard/unheard-17.jpg", w: 1333, h: 2000, span: half, alt: "[Describe the photograph]" }
-  - { src: "/photography/unheard/unheard-18.jpg", w: 1333, h: 2000, span: half, alt: "[Describe the photograph]" }
-  - { src: "/photography/unheard/unheard-20.jpg", w: 1333, h: 2000, span: half, alt: "[Describe the photograph]" }
-  - { src: "/photography/unheard/unheard-21.jpg", w: 1333, h: 2000, span: half, alt: "[Describe the photograph]" }
-  - { src: "/photography/unheard/unheard-22.jpg", w: 1333, h: 2000, span: half, alt: "[Describe the photograph]" }
+  - { src: "/photography/unheard/unheard-01.jpg", w: 1333, h: 2000, span: half, alt: "Three models in pale and copper draped looks standing on the grass by the lake, looking back" }
+  - { src: "/photography/unheard/unheard-02.jpg", w: 1333, h: 2000, span: half, alt: "A model in a white dress holding copper fabric that streams out in the wind by the water" }
+  - { src: "/photography/unheard/unheard-03.jpg", w: 1333, h: 2000, span: half, alt: "A model in a white top and copper skirt standing in tall grass under a deep blue sky" }
+  - { src: "/photography/unheard/unheard-04.jpg", w: 1333, h: 2000, span: half, alt: "Close-up of a brown and mint pleated circle on a sheer skirt, with fringe above" }
+  - { src: "/photography/unheard/unheard-05.jpg", w: 1333, h: 2000, span: half, alt: "Close-up of a hand gathering shimmering gold fabric under green trees" }
+  - { src: "/photography/unheard/unheard-06.jpg", w: 1333, h: 2000, span: half, alt: "A model in white facing the camera, lifting gold and copper fabric over her shoulder" }
+  - { src: "/photography/unheard/unheard-07.jpg", w: 1379, h: 2000, span: half, alt: "A model in white seen in profile, arching copper fabric overhead against the sky" }
+  - { src: "/photography/unheard/unheard-08.jpg", w: 1333, h: 2000, span: half, alt: "A model in a white dress with her eyes lowered, copper fabric blowing behind her" }
+  - { src: "/photography/unheard/unheard-09.jpg", w: 1333, h: 2000, span: half, alt: "A model in a pale fringed top looking over her shoulder, ribbons blowing in the wind" }
+  - { src: "/photography/unheard/unheard-11.jpg", w: 1333, h: 2000, span: half, alt: "A model standing on rocks with one arm stretched out over the lake" }
+  - { src: "/photography/unheard/unheard-12.jpg", w: 1379, h: 2000, span: half, alt: "Hands holding up a cream garment with open thread work against the lake and sky" }
+  - { src: "/photography/unheard/unheard-13.jpg", w: 1333, h: 2000, span: half, alt: "Close-up of a model in a fringed top resting her chin on her shoulder by the lake" }
+  - { src: "/photography/unheard/unheard-14.jpg", w: 1333, h: 2000, span: half, alt: "A model in a sheer skirt and brown boots sitting on a painted log by the lake" }
+  - { src: "/photography/unheard/unheard-15.jpg", w: 1333, h: 2000, span: half, alt: "A model in a sheer layered look posing under the branches of a bare tree" }
+  - { src: "/photography/unheard/unheard-16.jpg", w: 1333, h: 2000, span: half, alt: "A model in a long sheer pale dress reaching up to green leaves" }
+  - { src: "/photography/unheard/unheard-17.jpg", w: 1333, h: 2000, span: half, alt: "Two models in pale looks standing close together under green trees" }
+  - { src: "/photography/unheard/unheard-18.jpg", w: 1333, h: 2000, span: half, alt: "A model in a long pale dress with gold circles, reaching for a branch in the shade" }
+  - { src: "/photography/unheard/unheard-20.jpg", w: 1333, h: 2000, span: half, alt: "A model in a pale dress with a copper lining leaning back against a large weathered log" }
+  - { src: "/photography/unheard/unheard-21.jpg", w: 1333, h: 2000, span: half, alt: "A model in a long pale dress standing still and facing the camera under green trees" }
+  - { src: "/photography/unheard/unheard-22.jpg", w: 1333, h: 2000, span: half, alt: "Three models in pale and copper looks standing on the rocks by the lake" }
 ---
